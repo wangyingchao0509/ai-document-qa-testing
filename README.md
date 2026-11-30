@@ -37,6 +37,7 @@ flowchart LR
 | 数据是怎么测出来的 | [性能报告](docs/05-performance-report.md)、[安全报告](docs/03-security-report.md)、[问答评测](docs/04-qa-evaluation-report.md) |
 | 发现了什么问题 | [缺陷清单](docs/06-defect-list.md)：12 条，含复现与修复建议 |
 | 结论是什么 | 本文的「三个关键判断」与「结果速查」两节 |
+| 我错在哪、什么没做成 | [项目复盘](docs/07-retrospective.md)：两次改判、三处空白、如果重做会改的五件事 |
 
 时间紧的话，只读**三个关键判断**和**结果速查**，那是全部工作的浓缩。
 
@@ -140,6 +141,7 @@ flowchart LR
 | [39 题评测集](cases/qa-eval-cases.md) | 逐题判定与失败归因 |
 | [缺陷清单](docs/06-defect-list.md) | 12 条缺陷按 S2→S4 分组：复现要点、影响判断、修复建议、严重度与 SLA 定义 |
 | [缺陷单（Excel）](cases/defect-list-12.xlsx) | 15 列全字段工作簿：前置条件、复现步骤、预期/实际、建议修复，按严重度条件着色 |
+| [项目复盘](docs/07-retrospective.md) | 四个做对的判断、两次改判、三件没做成的事、如果重做会提前的五步 |
 
 ---
 
