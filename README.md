@@ -13,6 +13,35 @@
 
 ---
 
+## 怎么读这份仓库
+
+这套工作不是五份互不相干的报告，而是一条链：**方案定风险 → 用例把风险变成可执行的检查 → 执行产出数据 → 缺陷记录偏离 → 报告把数据变成结论**。每一环的产出都是下一环的输入。
+
+```mermaid
+flowchart LR
+    A["① 测试方案<br/>识别高风险区，定分层策略"] --> B["② 用例设计<br/>94 条界面 + 39 题问答"]
+    B --> C["③ 执行<br/>自动化 + 性能 / 安全 / 评测专项"]
+    C --> D["④ 缺陷单<br/>12 条，按严重度分级跟踪"]
+    D --> E["⑤ 结论<br/>可落地的判断与建议"]
+    style A fill:#eef2ff,stroke:#6366f1
+    style B fill:#eef2ff,stroke:#6366f1
+    style C fill:#eef2ff,stroke:#6366f1
+    style D fill:#fef2f2,stroke:#ef4444
+    style E fill:#ecfdf5,stroke:#10b981
+```
+
+| 你想知道什么 | 直接打开 |
+| --- | --- |
+| 我怎么判断该测什么 | [测试方案](docs/01-test-plan.md)：风险怎么识别、用例怎么分层 |
+| 具体测了哪些点 | [94 条界面用例](cases/ui-test-cases-94.xlsx)、[39 题评测集](cases/qa-eval-cases.md) |
+| 数据是怎么测出来的 | [性能报告](docs/05-performance-report.md)、[安全报告](docs/03-security-report.md)、[问答评测](docs/04-qa-evaluation-report.md) |
+| 发现了什么问题 | [缺陷清单](docs/06-defect-list.md)：12 条，含复现与修复建议 |
+| 结论是什么 | 本文的「三个关键判断」与「结果速查」两节 |
+
+时间紧的话，只读**三个关键判断**和**结果速查**，那是全部工作的浓缩。
+
+---
+
 ## 一、这个系统为什么不好测
 
 它不是一个普通的增删改查系统，有三处天然的测试难点：
