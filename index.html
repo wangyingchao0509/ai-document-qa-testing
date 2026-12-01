@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 文档识别与问答系统 · 测试作品集</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233f3d9e'/%3E%3Cpath d='M9 21l7-10 7 10' stroke='%23fff' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#faf9f7; --card:#ffffff; --line:#e7e3dc;
+    --ink:#1c1917; --ink2:#57534e; --ink3:#8a8279;
+    --accent:#3f3d9e; --accent-soft:#eef0fb;
+    --warn:#a8342a; --warn-soft:#fbf0ee;
+    --ok:#1e6b4f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 24px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;background:#f3f1ed;padding:1px 5px;border-radius:3px}
+
+  header{padding:72px 0 44px;border-bottom:1px solid var(--line)}
+  .tag{
+    display:inline-block;font-size:13px;letter-spacing:.08em;color:var(--ink3);
+    border:1px solid var(--line);border-radius:999px;padding:3px 12px;margin-bottom:20px;background:var(--card);
+  }
+  h1{font-size:34px;line-height:1.35;font-weight:600;letter-spacing:-.01em}
+  .sub{margin-top:14px;font-size:17px;color:var(--ink2);max-width:620px}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:32px}
+  .stat{background:var(--card);padding:20px 18px}
+  .stat b{display:block;font-size:28px;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums}
+  .stat span{display:block;font-size:13px;color:var(--ink3);margin-top:4px}
+
+  section{padding:56px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:22px;font-weight:600;margin-bottom:8px}
+  .lead{color:var(--ink2);margin-bottom:28px;max-width:660px;font-size:15px}
+
+  .judge{display:grid;grid-template-columns:230px 1fr;gap:36px;padding:26px 0;border-top:1px solid var(--line)}
+  .judge:first-of-type{border-top:none;padding-top:8px}
+  .judge h3{font-size:17px;font-weight:600;line-height:1.5;margin-top:10px}
+  .kicker{display:inline-block;font-size:12px;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:2px 8px}
+  .judge p{font-size:15px;color:var(--ink2);line-height:1.75}
+  .judge .concl{margin-top:10px;color:var(--ink);font-weight:500}
+  .judge .concl::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:9px;vertical-align:2px}
+
+  .grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .cell{background:var(--card);padding:20px}
+  .cell b{display:block;font-size:26px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.2}
+  .cell .n{font-size:13px;color:var(--ink3);margin-top:6px}
+  .cell .d{font-size:13px;color:var(--ink2);margin-top:10px;line-height:1.65}
+  .bad{color:var(--warn)} .good{color:var(--ok)}
+
+  table{width:100%;border-collapse:collapse;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-weight:600;font-size:13px;color:var(--ink3);background:#fdfcfa}
+  tr:last-child td{border-bottom:none}
+  td:first-child{white-space:nowrap;font-weight:600}
+
+  figure{margin:0 0 26px}
+  figure:last-child{margin-bottom:0}
+  figure img{width:100%;display:block;border:1px solid var(--line);border-radius:10px;background:#fff}
+  figcaption{font-size:13px;color:var(--ink3);margin-top:10px;line-height:1.65}
+
+  .notebox{background:var(--warn-soft);border:1px solid #f0d9d4;border-radius:12px;padding:24px}
+  .notebox h3{font-size:16px;font-weight:600;margin-bottom:14px;color:#7d2a22}
+  .notebox ol{margin-left:20px;font-size:14.5px;color:var(--ink2);line-height:1.8}
+  .notebox li{margin-bottom:12px}
+  .notebox strong{color:var(--ink)}
+  .notebox .after{margin-top:16px;font-size:14px;color:var(--ink2);padding-top:14px;border-top:1px solid #f0d9d4}
+
+  .docs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .doc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:14.5px;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+  .doc span:last-child{color:var(--ink3);font-size:13px;white-space:nowrap}
+
+  footer{padding:44px 0 64px;font-size:13px;color:var(--ink3);line-height:1.9}
+  footer strong{color:var(--ink2);font-weight:600}
+
+  @media (max-width:760px){
+    header{padding:48px 0 32px}
+    h1{font-size:26px}
+    .sub{font-size:16px}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .judge{grid-template-columns:1fr;gap:12px;padding:22px 0}
+    .grid6,.docs{grid-template-columns:1fr}
+    section{padding:40px 0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="tag">测试作品集 · 2026.11</div>
+    <h1>AI 文档识别与问答系统<br>测试负责人</h1>
+    <p class="sub">把一个「扫描件、照片、手写材料 → 字段识别 → 人工逐块复核 → 可信电子档案」的系统，从零建立测试体系，并在性能、安全、AI 效果三个方向给出可复现的结论。</p>
+    <div class="stats">
+      <div class="stat"><b>99</b><span>条测试用例</span></div>
+      <div class="stat"><b>12</b><span>条缺陷（分级跟踪）</span></div>
+      <div class="stat"><b>4</b><span>个专项方向</span></div>
+      <div class="stat"><b>8</b><span>份测试报告</span></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>三个关键判断</h2>
+    <p class="lead">测试的产出不是"通过了多少条"，而是几个能被拿去决策的结论。</p>
+
+    <article class="judge">
+      <div>
+        <span class="kicker">性能</span>
+        <h3>瓶颈不在服务器，在出口带宽</h3>
+      </div>
+      <div>
+        <p>首屏全部达标：TTFB 31 ms、LCP 528 ms、CLS 0。但 314 KB 主包在 30 并发下要 21.7 秒。起初怀疑 nginx 扛不住，实测否掉了——HTML 50 并发仍有约 500 RPS、零错误。</p>
+        <p class="concl">出口带宽只有 0.45 MB/s。10 人以内各自访问，20 人以上一台投屏 + 其余观看。</p>
+      </div>
+    </article>
+
+    <article class="judge">
+      <div>
+        <span class="kicker">安全</span>
+        <h3>没有高危漏洞，不等于没有风险</h3>
+      </div>
+      <div>
+        <p>输入处理是干净的：4 个注入点 × 3 类载荷全部未执行，8 种目录遍历编码变体全部失败，危险 HTTP 方法全 405，CORS 无反射，全站 0 个第三方依赖。</p>
+        <p class="concl">但 11 项安全响应头全缺、只开 HTTP、可被 iframe 嵌套、业务状态存 localStorage 可任意改写——代码层没问题，部署层没做过上线检查。</p>
+      </div>
+    </article>
+
+    <article class="judge">
+      <div>
+        <span class="kicker">AI 效果</span>
+        <h3>假拒答比答错更危险</h3>
+      </div>
+      <div>
+        <p>39 题总分 61.5%，拆开看是两个不同的问题：应拒答 87.5%（安全边界做得不错），覆盖度 12.5%（能答的范围很窄）。31 道应答题里有 9 道回复"未找到"。</p>
+        <p class="concl">用户看到这句话，会得出"档案缺材料"的结论。答错还能被发现，假拒答会被当成事实接受。</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>AI 能力实测</h2>
+    <p class="lead">这套系统的问答不是大模型，是前端正则规则引擎。正因如此，能力边界可以被精确测量——这也是接入真实模型后最需要的对照基线。</p>
+    <div class="grid6">
+      <div class="cell"><b class="good">94.7%</b><div class="n">引用支持率</div><div class="d">答案里的值，确实出现在它引用的内容块里</div></div>
+      <div class="cell"><b class="good">94.7%</b><div class="n">主体一致性</div><div class="d">引用块是否属于被问的那个人，发现 1 例跨人串答</div></div>
+      <div class="cell"><b class="bad">29.0%</b><div class="n">假拒答率</div><div class="d">档案里明明有，却回复"未找到"</div></div>
+      <div class="cell"><b class="good">10 / 10</b><div class="n">幻觉陷阱</div><div class="d">问不存在的字段（护照号、血型等），全部正确拒答</div></div>
+      <div class="cell"><b>70%</b><div class="n">问法变体</div><div class="d">同一事实换 5 种说法，正式与短语全过，英文 0%</div></div>
+      <div class="cell"><b class="bad">16.7%</b><div class="n">多轮指代</div><div class="d">追问"他的毕业院校呢"，无法识别"他"指谁</div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>测试覆盖</h2>
+    <p class="lead">四个方向并行推进，判定口径各不相同——功能看准出条件，性能看阈值，安全看可利用性，AI 看可信度。</p>
+    <table>
+      <thead>
+        <tr><th>方向</th><th>规模</th><th>主要发现</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>功能</td><td>99 条用例 / 12 模块</td><td>12 条缺陷：复核流程没有终点、问答不读主档修正值、调整阈值后不重新分流</td></tr>
+        <tr><td>性能</td><td>8 场景 + 60 分钟长稳</td><td>首屏全部达标；静态承载受出口带宽限制，30 并发首次访问不可接受</td></tr>
+        <tr><td>安全</td><td>40 条用例</td><td>无可用高危；11 项配置风险（明文传输、点击劫持、客户端状态可篡改）</td></tr>
+        <tr><td>AI 效果</td><td>39 题 + 10 陷阱 + 4 注入</td><td>引用可靠、不编造；但覆盖窄、换说法就失效、无多轮上下文</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>实测数据</h2>
+    <figure>
+      <img src="charts/perf-concurrency.png" alt="并发数与响应时间对比图">
+      <figcaption>并发承载：主包在 30 并发下 P50 达 21.7 秒，而 HTML 50 并发仍保持约 500 RPS、零错误——说明服务端不是瓶颈。</figcaption>
+    </figure>
+    <figure>
+      <img src="charts/eval-dimensions.png" alt="问答评测六维度通过率对比图">
+      <figcaption>问答评测六维度：应拒答 87.5% 与覆盖度 12.5% 并存，是两个性质完全不同的问题，修复方式也不同。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>我错在哪</h2>
+    <p class="lead">报告里保留了两处改判记录。这两次错误的性质完全一样：<strong>用单点证据定性</strong>。</p>
+    <div class="notebox">
+      <h3>两次自我推翻</h3>
+      <ol>
+        <li><strong>把正确的拦截判成了缺陷。</strong>首轮判定"修正依据为空时仍能保存"，记为缺陷。带反馈重测后发现其实有 toast 拦截，是我上一轮看漏了。问题不在看漏，在于当初看到"保存成功"就下结论，没有验证数据是否真的变了。</li>
+        <li><strong>把页面自带图标当成了 XSS 命中。</strong>脚本报警"问答输入存在 XSS"，依据是 DOM 里出现了 <code>svg</code> 节点。复核发现那是答案气泡自带的引用图标，与载荷无关。这条差点写进报告——一旦被开发验证为误报，整份安全报告的可信度都要打折。</li>
+      </ol>
+      <p class="after">之后改了判定方法：XSS 必须三重信号交叉验证（全局标记、是否新增注入节点、是否以纯文本回显）；软 404 必须比对响应体字节，不能只看状态码。</p>
+    </div>
+  </div>
+</section>
+
+<section style="border-bottom:none">
+  <div class="wrap">
+    <h2>详细文档</h2>
+    <p class="lead">全部报告、用例与缺陷单都在 GitHub 仓库，可直接查看。</p>
+    <div class="docs">
+      <a class="doc" href="https://github.com/wangyingchao0509/ai-document-qa-testing/blob/main/docs/01-test-plan.md"><span>测试方案</span><span>策略与方法</span></a>
+      <a class="doc" href="https://github.com/wangyingchao0509/ai-document-qa-testing/blob/main/docs/03-security-report.md"><span>安全测试报告</span><span>40 条用例</span></a>
+      <a class="doc" href="https://github.com/wangyingchao0509/ai-document-qa-testing/blob/main/docs/04-qa-evaluation-report.md"><span>问答能力评测</span><span>11 节</span></a>
+      <a class="doc" href="https://github.com/wangyingchao0509/ai-document-qa-testing/blob/main/docs/05-performance-report.md"><span>性能测试报告</span><span>8 个场景</span></a>
+      <a class="doc" href="https://github.com/wangyingchao0509/ai-document-qa-testing/blob/main/docs/06-defect-list.md"><span>缺陷清单</span><span>12 条</span></a>
+      <a class="doc" href="https://github.com/wangyingchao0509/ai-document-qa-testing/blob/main/docs/08-recognition-eval.md"><span>识别准确率评测</span><span>五层框架</span></a>
+      <a class="doc" href="https://github.com/wangyingchao0509/ai-document-qa-testing/blob/main/docs/07-retrospective.md"><span>项目复盘</span><span>如果重做会改什么</span></a>
+      <a class="doc" href="https://github.com/wangyingchao0509/ai-document-qa-testing"><span>完整仓库</span><span>GitHub</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><strong>说明</strong>　被测系统为演示环境，页面内人员信息均为虚构脱敏数据；本作品集已剔除需求对接文档、技术架构文档与商务材料，系统地址与数据规模已做泛化处理。</p>
+    <p style="margin-top:8px">测试方案、用例、自动化脚本与全部报告由本人独立完成。</p>
+  </div>
+</footer>
+
+</body>
+</html>
